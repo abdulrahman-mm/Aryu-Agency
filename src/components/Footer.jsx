@@ -1,11 +1,10 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { useNavigate } from "react-router-dom";
-// import footer_video from "../assets/Video/footer_video.mp4";
 import aryulogo from "../assets/aryulogo.svg";
-import instagram_white from '../assets/instagram_white.svg'
-import facebook_white from '../assets/facebook_white.svg'
-import linkedin_white from '../assets/linkedin_white.svg'
+// import instagram_white from "../assets/instagram_white.svg";
+import facebook_white from "../assets/facebook_white.svg";
+import linkedin_white from "../assets/linkedin_white.svg";
 
 function Footer() {
   useEffect(() => {
@@ -49,11 +48,16 @@ function Footer() {
     });
   }, []);
 
+  const onClickSiteMap = () => {
+    window.open("https://aryu.agency/sitemap.xml", "_blank");
+
+  };
+
   return (
     <section className="bg-black ">
       <div className="relative h-[300px] md:h-[600px]">
         <video
-          src={'Video/footer_video.mp4'}
+          src={"Video/footer_video.mp4"}
           className="absolute w-full h-full object-cover"
           autoPlay
           loop
@@ -67,12 +71,15 @@ function Footer() {
             className="flex gap-4 px-8 md:px-20 whitespace-nowrap animate-marquee"
           >
             {logos.map((logo, index) => (
+              
               <img
                 key={index}
                 src={logo}
                 alt={`Logo ${index + 1}`}
-                className="h-16 md:h-24 object-cover flex-shrink-0"
+                className="h-16 md:h-24  object-cover flex-shrink-0"
               />
+
+
             ))}
           </div>
         </div>
@@ -119,17 +126,23 @@ function Footer() {
           </div>
         </div>
 
-
         <div className="social-section flex flex-col gap-7">
-                <p className="text-white font-semibold text-lg">
-                  OUR SOCIAL
-                </p>
-                <div className="text-white flex gap-5 font-semibold text-lg">
-                  <img src={instagram_white} alt=""  className="w-10 h-10" />
-                  <img src={facebook_white} alt="" className="w-10 h-10" />
-                  <img src={linkedin_white} alt="" className="w-10 h-10" />
-                </div>
-              </div>
+          <p className="text-white font-semibold text-lg">OUR SOCIAL</p>
+          <div className="text-white flex gap-5 font-semibold text-lg">
+           
+            <a target="_blank" href="https://www.facebook.com/aryu.agency/">
+              {" "}
+              <img src={facebook_white} alt="" className="w-10 h-10" />
+            </a>
+            <a
+              target="_blank"
+              href="https://www.linkedin.com/company/aryu-agency/posts/?feedView=all"
+            >
+              {" "}
+              <img src={linkedin_white} alt="" className="w-10 h-10" />
+            </a>
+          </div>
+        </div>
 
         {/* Happy Clients Section */}
         <div className="flex flex-col gap-5 flex-1 ">
@@ -182,7 +195,12 @@ function Footer() {
           <p>|</p>
           <p className="cursor-pointer hover:text-white">Terms & Condition</p>
           <p>|</p>
-          <p className="cursor-pointer hover:text-white">Site Map</p>
+          <p
+            onClick={onClickSiteMap}
+            className="cursor-pointer hover:text-white"
+          >
+            Site Map
+          </p>
         </div>
       </div>
     </section>

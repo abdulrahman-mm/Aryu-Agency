@@ -4,7 +4,6 @@ import layer from "../assets/layer_1.svg";
 import { useLocation } from "react-router-dom";
 
 import { lazy } from "react";
-// Lazy-loaded components
 const Home_Header = lazy(() => import("../components/Home_Header"));
 const Home_Hero = lazy(() => import("../components/home components/Home_Hero"));
 const Home_The_Art_Of_Bold_Disruption = lazy(
@@ -43,108 +42,62 @@ function Home() {
     }
   }, [location.state]);
 
-  useEffect(() => {
-    // GSAP animation for preloader
-    const timeline = gsap.timeline({
-      onComplete: () => setLoading(false),
-    });
-
-    // Animating the logo and text
-    timeline
-      .fromTo(
-        ".preloader-logo",
-        { opacity: 0, scale: 1.5 },
-        { opacity: 1, scale: 2, duration: 1, ease: "back.out(1.7)" }
-      )
-      .to(".preloader-logo", {
-        scale: 20,
-        opacity: 0,
-        duration: 1,
-        ease: "power4.in",
-      })
-
-      // Zoom-In and Rotate Animation
-      // timeline
-      //   .fromTo(
-      //     ".preloader-logo",
-      //     { opacity: 0, scale: 0, rotation: 360 },
-      //     { opacity: 1, scale: 1.5, rotation: 0, duration: 2, ease: "power3.out" }
-      //   )
-      //   .to(".preloader-logo", {
-      //     scale: 30,
-      //     opacity: 0,
-      //     rotation: 720,
-      //     duration: 3,
-      //     ease: "power4.in",
-      //   })
-
-      .fromTo(
-        ".loading-text",
-        { opacity: 0, y: 50 },
-        { opacity: 1, y: 0, duration: 1, delay: 0.5, ease: "power3.out" }
-      )
-      .to(".loading-text", {
-        opacity: 0,
-        y: -100,
-        duration: 1.5,
-        delay: 1,
-        ease: "power3.in",
-      });
-
-    // Adding particle-like background animation
-    const particleAnimation = gsap.timeline({});
-    particleAnimation
-
-      .to(".particle", {
-        y: "-100vh",
-        opacity: 0,
-        stagger: { amount: 2 },
-        duration: 2.5,
-        ease: "power1.in",
-        delay: 2.8,
-      })
-      .set(".particle", { y: "100vh", opacity: 1 });
-
-    return () => {
-      timeline.kill();
-      particleAnimation.kill();
-    };
-  }, []);
-
   // useEffect(() => {
-  //   const timeline = gsap.timeline({ onComplete: () => setLoading(false) });
+  //   // GSAP animation for preloader
+  //   const timeline = gsap.timeline({
+  //     onComplete: () => setLoading(false),
+  //   });
 
-  //   // Zoom-In and Rotate Animation
+  //   // Animating the logo and text
   //   timeline
   //     .fromTo(
   //       ".preloader-logo",
-  //       { opacity: 0, scale: 0, rotation: 360 },
-  //       { opacity: 1, scale: 1.5, rotation: 0, duration: 2, ease: "power3.out" }
+  //       { opacity: 0, scale: 1.5 },
+  //       { opacity: 1, scale: 2, duration: 1, ease: "back.out(1.7)" }
   //     )
   //     .to(".preloader-logo", {
-  //       scale: 30,
+  //       scale: 20,
   //       opacity: 0,
-  //       rotation: 720,
-  //       duration: 3,
+  //       duration: 1,
   //       ease: "power4.in",
   //     })
+
+      
 
   //     .fromTo(
   //       ".loading-text",
   //       { opacity: 0, y: 50 },
-  //       { opacity: 1, y: 0, duration: 1.5, delay: 0.5, ease: "power3.out" }
+  //       { opacity: 1, y: 0, duration: 1, delay: 0.5, ease: "power3.out" }
   //     )
   //     .to(".loading-text", {
   //       opacity: 0,
   //       y: -100,
-  //       duration: 2,
+  //       duration: 1.5,
   //       delay: 1,
   //       ease: "power3.in",
   //     });
+
+  //   // Adding particle-like background animation
+  //   const particleAnimation = gsap.timeline({});
+  //   particleAnimation
+
+  //     .to(".particle", {
+  //       y: "-100vh",
+  //       opacity: 0,
+  //       stagger: { amount: 2 },
+  //       duration: 2.5,
+  //       ease: "power1.in",
+  //       delay: 2.8,
+  //     })
+  //     .set(".particle", { y: "100vh", opacity: 1 });
+
   //   return () => {
   //     timeline.kill();
+  //     particleAnimation.kill();
   //   };
   // }, []);
+
+ 
 
   const handleOurServicesScroll = () => {
     ourServicesRef.current.scrollIntoView({ behavior: "smooth" });
@@ -152,7 +105,7 @@ function Home() {
 
   return (
     <div>
-       {loading && (
+      {/* {loading && (
         <section className="relative overflow-hidden h-screen bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500">
           <div className="absolute inset-0">
             {[...Array(80)].map((_, index) => (
@@ -179,9 +132,9 @@ function Home() {
             </p>
           </div>
         </section>
-      )} 
+      )} */}
 
-      {!loading && (
+      {loading && (
         <Suspense
           fallback={
             <div className="fixed inset-0 flex w-screen items-center justify-center bg-gradient-to-br from-indigo-500 via-purple-600 to-pink-500 ">

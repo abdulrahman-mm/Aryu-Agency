@@ -1,42 +1,3 @@
-// import React from "react";
-// import aryulogo from "../assets/aryulogo.svg";
-// import { Link } from "react-router-dom";
-
-// function Home_Header({ handleOurServicesScroll }) {
-//   return (
-//     <section className="py-3 px-14">
-//       <div className="flex justify-between items-center ">
-//         <img
-//           className="cursor-pointer h-10 oject-cover"
-//           src={aryulogo}
-//           alt=""
-//         />
-
-//         <div className="flex gap-20 border text-white px-5 py-3 bg-white/10 border-white/10 rounded-full">
-//           <Link to="/" className="cursor-pointer">
-//             Home
-//           </Link>
-//           <Link onClick={handleOurServicesScroll} className="cursor-pointer">
-//             Services
-//           </Link>
-//           <Link to="/contactus" className="cursor-pointer">
-//             Contact Us
-//           </Link>
-//           <Link className="cursor-pointer">Blog</Link>
-//         </div>
-
-//         <Link to="/contactus">
-//           <button className="text-white border-2 cursor-pointer border-white rounded-full px-5 py-2">
-//             Get Started
-//           </button>
-//         </Link>
-//       </div>
-//     </section>
-//   );
-// }
-
-// export default Home_Header;
-
 import React, { useState, useEffect, useRef } from "react";
 import aryulogo from "../assets/aryulogo.svg";
 import { Link } from "react-router-dom";
@@ -90,30 +51,14 @@ function Home_Header({ handleOurServicesScroll }) {
   }, [isMenuOpen]); // This effect runs every time `isMenuOpen` changes
 
   return (
-    <section className="py-3 px-6 lg:px-20" ref={headerRef}>
-      <div className="flex justify-between items-center">
+    <section className="py-3  px-6 lg:px-20" ref={headerRef}>
+      <div className="flex  justify-between items-center">
         {/* Logo */}
         <img
           className="cursor-pointer h-10 object-cover"
           src={aryulogo}
           alt="Aryu Logo"
         />
-
-        {/* Desktop Navigation Links */}
-        {/* <div className="max-md:hidden flex gap-8 lg:gap-12 border text-white px-5 py-3 bg-white/10 border-white/10 rounded-full">
-          <Link to="/" className="cursor-pointer" ref={(el) => (navLinksRef.current[0] = el)}>
-            Home
-          </Link>
-          <Link onClick={handleOurServicesScroll} className="cursor-pointer" ref={(el) => (navLinksRef.current[1] = el)}>
-            Services
-          </Link>
-          <Link to="/contactus" className="cursor-pointer" ref={(el) => (navLinksRef.current[2] = el)}>
-            Contact Us
-          </Link>
-          <Link className="cursor-pointer" ref={(el) => (navLinksRef.current[3] = el)}>
-            Blog
-          </Link>
-        </div> */}
 
         <div className="relative max-md:hidden flex gap-8 lg:gap-12 border text-white px-5 py-3 bg-white/10 border-white/10 rounded-full overflow-hidden transition-transform duration-500 shadow-lg">
           {/* Continuous Shine Effect */}
@@ -125,21 +70,52 @@ function Home_Header({ handleOurServicesScroll }) {
             className="cursor-pointer z-10  "
             ref={(el) => (navLinksRef.current[0] = el)}
           >
-            Home
+            {/* Home */}
+            <button className="group relative z-10 w-fit cursor-pointer overflow-hidden">
+            <span className="relative inline-flex overflow-hidden ">
+              <div className="translate-y-0 skew-y-0 transition duration-500 group-hover:translate-y-[-160%] group-hover:skew-y-12">
+              Home
+              </div>
+              <div className="absolute translate-y-[164%] skew-y-12 transition duration-500 group-hover:translate-y-0 group-hover:skew-y-0">
+              Home
+              </div>
+            </span>
+          </button>
+            
           </Link>
           <Link
             onClick={handleOurServicesScroll}
             className="cursor-pointer z-10"
             ref={(el) => (navLinksRef.current[1] = el)}
           >
-            Services
+            {/* Services */}
+            <button className="group relative z-10 w-fit cursor-pointer overflow-hidden">
+            <span className="relative inline-flex overflow-hidden ">
+              <div className="translate-y-0 skew-y-0 transition duration-500 group-hover:translate-y-[-160%] group-hover:skew-y-12">
+              Services
+              </div>
+              <div className="absolute translate-y-[164%] skew-y-12 transition duration-500 group-hover:translate-y-0 group-hover:skew-y-0">
+              Services
+              </div>
+            </span>
+          </button>
           </Link>
           <Link
             to="/contactus"
             className="cursor-pointer z-10"
             ref={(el) => (navLinksRef.current[2] = el)}
           >
-            Contact Us
+            {/* Contact Us */}
+            <button className="group relative z-10 w-fit cursor-pointer overflow-hidden">
+            <span className="relative inline-flex overflow-hidden ">
+              <div className="translate-y-0 skew-y-0 transition duration-500 group-hover:translate-y-[-160%] group-hover:skew-y-12">
+              Contact Us
+              </div>
+              <div className="absolute translate-y-[164%] skew-y-12 transition duration-500 group-hover:translate-y-0 group-hover:skew-y-0">
+              Contact Us
+              </div>
+            </span>
+          </button>
           </Link>
           {/* <Link
             className="cursor-pointer z-10"
@@ -151,8 +127,15 @@ function Home_Header({ handleOurServicesScroll }) {
 
         {/* Get Started Button */}
         <Link to="/contactus" className="max-md:hidden">
-          <button className="text-white border-2 cursor-pointer border-white rounded-full px-5 py-2">
-            Get Started
+          <button className="group relative z-10 w-fit cursor-pointer overflow-hidden rounded-full bg-white px-5 py-2 text-black">
+            <span className="relative inline-flex overflow-hidden ">
+              <div className="translate-y-0 skew-y-0 transition duration-500 group-hover:translate-y-[-160%] group-hover:skew-y-12">
+                Get Started
+              </div>
+              <div className="absolute translate-y-[164%] skew-y-12 transition duration-500 group-hover:translate-y-0 group-hover:skew-y-0">
+                Get Started
+              </div>
+            </span>
           </button>
         </Link>
 

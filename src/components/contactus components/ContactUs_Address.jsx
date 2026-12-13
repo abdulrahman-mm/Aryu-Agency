@@ -2,9 +2,9 @@ import React, { useEffect } from "react";
 import { FaInstagramSquare } from "react-icons/fa";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import instagram_logo from '../../assets/instagram_logo.svg'
-import facebook_logo from '../../assets/facebook_logo.svg'
-import linkedin_logo from '../../assets/linkedin_logo.svg'
+import instagram_logo from "../../assets/instagram_logo.svg";
+import facebook_logo from "../../assets/facebook_logo.svg";
+import linkedin_logo from "../../assets/linkedin_logo.svg";
 
 const ContactUs_Address = () => {
   useEffect(() => {
@@ -87,10 +87,18 @@ const ContactUs_Address = () => {
           OUR SOCIAL
         </p>
         <div className="flex flex-row gap-6 sm:gap-9">
-          {/* <IoLogoFacebook className="text-4xl sm:text-5xl" /> */}
-          <img src={instagram_logo} alt=""  />
-          <img src={facebook_logo} alt=""  />
-          <img src={linkedin_logo} alt=""  />
+          <a target="_blank" href="https://www.instagram.com/aryu.agency/">
+            <img src={instagram_logo} alt="" />
+          </a>
+          <a target="_blank" href="https://www.facebook.com/aryu.agency/">
+            <img src={facebook_logo} alt="" />
+          </a>
+          <a
+            target="_blank"
+            href="https://www.linkedin.com/company/aryu-agency/posts/?feedView=all"
+          >
+            <img src={linkedin_logo} alt="" />
+          </a>
         </div>
       </div>
 

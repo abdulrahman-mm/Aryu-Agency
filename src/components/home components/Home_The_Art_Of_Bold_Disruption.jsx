@@ -27,7 +27,7 @@ function Home_The_Art_Of_Bold_Disruption() {
         y: 0,
         duration: 2,
         ease: "back.out(1.7)", // Smooth easing
-        stagger:0.5,
+        stagger: 0.5,
         scrollTrigger: {
           trigger: ".text-1",
           start: "top 80%", // Trigger when .text enters viewport
@@ -36,17 +36,15 @@ function Home_The_Art_Of_Bold_Disruption() {
         },
       }
     );
-
-   
   }, []);
 
   return (
-    <section className="bg-white">
-      <div className="flex flex-col px-5 py-5 sm:px-10 sm:py-10 md:px-20 md:py-20 mt-10 md:mt-20 gap-16">
+    <section className="bg-[#fbfbfb]">
+      <div className="flex flex-col px-5 py-5 sm:px-10 sm:py-10 md:px-20 md:py-20  gap-16">
         <div className="flex  flex-col md:flex-row items-center md:items-start justify-between gap-8">
-          <p className="text-4xl text-1 sm:text-6xl font-sans basis-[100%] md:basis-[55%] text-center md:text-left">
+          <h1 className="text-4xl text-1 sm:text-6xl font-sans basis-[100%] md:basis-[55%] text-center md:text-left">
             The Power of Daring Ideas
-          </p>
+          </h1>
           <p className="text-gray-600 text-1 font-lato text-lg text-center md:text-left basis-[100%] md:basis-[30%]">
             When creativity meets ambition, we build brands that engage and
             deliver. We blend innovation with strategy to create brands that
@@ -68,7 +66,14 @@ function Home_The_Art_Of_Bold_Disruption() {
               playsInline
               preload="auto"
             ></video>
+            
           )}
+
+          {/* <iframe
+            width="560"
+            height="315"
+            src="https://www.youtube.com/embed/mZ5hnNRBFsc?modestbranding=1&showinfo=0&rel=0"
+          ></iframe> */}
 
           <div className="flex flex-col justify-between gap-8 w-full">
             <div className="flex flex-row items-center xl:justify-end gap-8">
@@ -81,26 +86,26 @@ function Home_The_Art_Of_Bold_Disruption() {
                   your brand apart.
                 </p>
               </div>
-                <video
-                  className="h-20 w-32 text-1 md:h-24 md:w-40 rounded-3xl object-contain"
-                  src={"Video/glowingball.mp4"}
-                  muted
-                  autoPlay
-                  loop
-                  playsInline
-                  preload="auto"
-                ></video>
+              <video
+                className="h-20 w-32 text-1 md:h-24 md:w-40 rounded-3xl object-contain"
+                src={"Video/glowingball.mp4"}
+                muted
+                autoPlay
+                loop
+                playsInline
+                preload="auto"
+              ></video>
             </div>
             <div className="flex items-center xl:justify-end gap-8">
-                <video
-                  className="h-28 w-32 text-1 md:h-36 md:w-40 rounded-3xl object-contain"
-                  src={"Video/glowingball.mp4"}
-                  muted
-                  autoPlay
-                  loop
-                  playsInline
-                  preload="auto"
-                ></video>
+              <video
+                className="h-28 w-32 text-1 md:h-36 md:w-40 rounded-3xl object-contain"
+                src={"Video/glowingball.mp4"}
+                muted
+                autoPlay
+                loop
+                playsInline
+                preload="auto"
+              ></video>
 
               <div className="flex flex-col gap-3 text-center md:text-left">
                 <p className="text-2xl text-1 sm:text-4xl font-lato font-medium">

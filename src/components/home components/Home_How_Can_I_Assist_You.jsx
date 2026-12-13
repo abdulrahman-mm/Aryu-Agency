@@ -191,7 +191,7 @@ function Home_How_Can_I_Assist_You() {
         </div>
 
         {/* Video Section */}
-        <div id="assist-video" ref={ref}>
+        {/* <div id="assist-video" ref={ref}>
           {inView && (
             <video
               className="h-60 sm:h-80 mt-10 mb-10 w-full sm:w-3/4 lg:w-[70vw] mx-auto rounded-3xl object-cover"
@@ -203,7 +203,7 @@ function Home_How_Can_I_Assist_You() {
               preload="auto"
             ></video>
           )}
-        </div>
+        </div> */}
       </div>
     </section>
   );

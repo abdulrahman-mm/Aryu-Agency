@@ -10,82 +10,83 @@ import insightsupdates_image3 from '../../assets/insightsupdates_image3.svg'
 gsap.registerPlugin(ScrollTrigger);
 
 function Home_Insights_Updates() {
-  useEffect(() => {
-    ScrollTrigger.create({
-      trigger: "#home-insights-updates-section",
-      start: "top 20%",
-      scrub:5,
-      onEnter: () => {
-        gsap.to("#home-insights-updates-section", {
-          backgroundColor: "#8b5cf6",
-          duration: 1,
-          color: "white",
-        });
-      },
-      onLeaveBack: () => {
-        gsap.to("#home-insights-updates-section", {
-          backgroundColor: "white",
-          duration: 1,
-          color: "black",
-        });
-      },
-    });
+  
+  // useEffect(() => {
+  //   ScrollTrigger.create({
+  //     trigger: "#home-insights-updates-section",
+  //     start: "top 20%",
+  //     scrub:5,
+  //     onEnter: () => {
+  //       gsap.to("#home-insights-updates-section", {
+  //         backgroundColor: "#8b5cf6",
+  //         duration: 1,
+  //         color: "white",
+  //       });
+  //     },
+  //     onLeaveBack: () => {
+  //       gsap.to("#home-insights-updates-section", {
+  //         backgroundColor: "white",
+  //         duration: 1,
+  //         color: "black",
+  //       });
+  //     },
+  //   });
 
-    return () => {
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-    };
-  }, []);
+  //   return () => {
+  //     ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+  //   };
+  // }, []);
 
-  useEffect(() => {
-    // Text Animation
-    gsap.fromTo(
-      ".insights-text",
-      {
-        opacity: 0,
-        y: 50,
-      },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 2,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".insights-text", // Target element
-          start: "top 80%", // Animation starts when element is 80% in view
-          end: "top 50%", // Animation ends when element is 50% in view
-          toggleActions: "play none none reset", // Replay on entering view
+  // useEffect(() => {
+  //   // Text Animation
+  //   gsap.fromTo(
+  //     ".insights-text",
+  //     {
+  //       opacity: 0,
+  //       y: 50,
+  //     },
+  //     {
+  //       opacity: 1,
+  //       y: 0,
+  //       duration: 2,
+  //       ease: "power3.out",
+  //       scrollTrigger: {
+  //         trigger: ".insights-text", // Target element
+  //         start: "top 80%", // Animation starts when element is 80% in view
+  //         end: "top 50%", // Animation ends when element is 50% in view
+  //         toggleActions: "play none none reset", // Replay on entering view
 
-        },
-      }
-    );
+  //       },
+  //     }
+  //   );
 
-    // Description Animation
-    gsap.fromTo(
-      ".insights-description",
-      {
-        opacity: 0,
-        scale: 0,
-      },
-      {
-        opacity: 1,
-        scale: 1,
-        duration: 2,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: ".insights-description", // Target element
-          start: "top 80%", // Animation starts when element is 80% in view
-          end: "top 50%", // Animation ends when element is 50% in view
-          toggleActions: "play none none reset", // Replay on entering view
+  //   // Description Animation
+  //   gsap.fromTo(
+  //     ".insights-description",
+  //     {
+  //       opacity: 0,
+  //       scale: 0,
+  //     },
+  //     {
+  //       opacity: 1,
+  //       scale: 1,
+  //       duration: 2,
+  //       ease: "power3.out",
+  //       scrollTrigger: {
+  //         trigger: ".insights-description", // Target element
+  //         start: "top 80%", // Animation starts when element is 80% in view
+  //         end: "top 50%", // Animation ends when element is 50% in view
+  //         toggleActions: "play none none reset", // Replay on entering view
 
-        },
-      }
-    );
+  //       },
+  //     }
+  //   );
 
-    // Cleanup ScrollTriggers on component unmount
-    return () => {
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-    };
-  }, []);
+  //   // Cleanup ScrollTriggers on component unmount
+  //   return () => {
+  //     ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
+  //   };
+  // }, []);
 
   return (
     <section

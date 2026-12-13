@@ -71,14 +71,13 @@ const Header = () => {
 
         {/* Navigation Links */}
         <nav className="relative max-md:hidden flex gap-8 lg:gap-12 border text-white px-5 py-3 bg-white/10 border-white/10 rounded-full overflow-hidden transition-transform duration-500 shadow-lg">
-        <span className="absolute inset-0  -left-full w-20 h-full bg-gradient-to-r from-transparent via-white to-transparent opacity-60 animate-shine"></span>
+          <span className="absolute inset-0  -left-full w-20 h-full bg-gradient-to-r from-transparent via-white to-transparent opacity-60 animate-shine"></span>
 
-          {["Home","Contact Us"].map((text, index) => (
-                        
+          {["Home", "Contact Us"].map((text, index) => (
             <Link
               key={index}
               to={
-                (text.includes("Home")||text.includes("Services"))
+                text.includes("Home") || text.includes("Services")
                   ? "/"
                   : `/${text.toLowerCase().replace(" ", "")}`
               }
@@ -86,15 +85,33 @@ const Header = () => {
               ref={(el) => (navLinksRef.current[index] = el)}
               onClick={text === "Services" ? handleServicesClick : null}
             >
+              {/* {text} */}
+              <button className="group relative z-10 w-fit cursor-pointer overflow-hidden">
+            <span className="relative inline-flex overflow-hidden ">
+              <div className="translate-y-0 skew-y-0 transition duration-500 group-hover:translate-y-[-160%] group-hover:skew-y-12">
+                            {text}
+              </div>
+              <div className="absolute translate-y-[164%] skew-y-12 transition duration-500 group-hover:translate-y-0 group-hover:skew-y-0">
               {text}
+
+              </div>
+            </span>
+          </button>
             </Link>
           ))}
         </nav>
 
         {/* Get Started Button */}
         <Link to="/contactus" className="max-md:hidden">
-          <button className="text-white border-2 border-white rounded-full px-4 lg:px-6 py-2 lg:py-3 hover:bg-white hover:text-black transition duration-300">
-            Get Started
+          <button className="group relative z-10 w-fit cursor-pointer overflow-hidden rounded-full bg-white px-5 py-2 text-black">
+            <span className="relative inline-flex overflow-hidden ">
+              <div className="translate-y-0 skew-y-0 transition duration-500 group-hover:translate-y-[-160%] group-hover:skew-y-12">
+                Get Started
+              </div>
+              <div className="absolute translate-y-[164%] skew-y-12 transition duration-500 group-hover:translate-y-0 group-hover:skew-y-0">
+                Get Started
+              </div>
+            </span>
           </button>
         </Link>
 
@@ -126,26 +143,24 @@ const Header = () => {
           ref={mobileMenuRef}
           className="md:hidden mt-4 bg-white text-black rounded-lg shadow-lg p-4 space-y-4"
         >
-          {["Home", "Contact Us", "Get Started"].map(
-            (text, index) => (
-              <Link
-                key={index}
-                to={
-                  text.includes("Home"||"Services")
-                    ? "/"
-                    : `/${text.toLowerCase().replace(" ", "")}`
-                }
-                className="block hover:text-gray-700 transition duration-300"
-                ref={(el) => (navLinksRef.current[index] = el)}
-                onClick={() => {
-                  setIsMenuOpen(false);
-                  if (text === "Services") handleServicesClick();
-                }}
-              >
-                {text}
-              </Link>
-            )
-          )}
+          {["Home", "Contact Us", "Get Started"].map((text, index) => (
+            <Link
+              key={index}
+              to={
+                text.includes("Home" || "Services")
+                  ? "/"
+                  : `/${text.toLowerCase().replace(" ", "")}`
+              }
+              className="block hover:text-gray-700 transition duration-300"
+              ref={(el) => (navLinksRef.current[index] = el)}
+              onClick={() => {
+                setIsMenuOpen(false);
+                if (text === "Services") handleServicesClick();
+              }}
+            >
+              {text}
+            </Link>
+          ))}
         </div>
       )}
     </header>
