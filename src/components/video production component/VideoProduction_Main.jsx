@@ -19,6 +19,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect } from "react";
+import LazyVideo from "../LazyVideo";
 gsap.registerPlugin(ScrollTrigger);
 
 
@@ -194,8 +195,10 @@ const VideoProduction_Main = () => {
                 "TV Commercial",
               ].includes(item.cardTitle) ? (
                 <img
-                  src={item.cardImage}
+                  src={`/${item.cardImage}`}
                   alt={item.cardTitle || "Media"}
+                  loading="lazy"
+                  decoding="async"
                   className={`h-[250px] sm:h-[350px] md:h-[400px] lg:h-[500px] w-full object-cover ${
                     index % 2 === 0
                       ? "rounded-tl-[150px]"
@@ -203,17 +206,14 @@ const VideoProduction_Main = () => {
                   }`}
                 />
               ) : (
-                <video
-                  src={item.cardImage}
-                  className={`h-[250px] sm:h-[350px] md:h-[400px] lg:h-[500px] w-full object-cover ${
+                <LazyVideo
+                  src={`/${item.cardImage}`}
+                  className={`h-[250px] sm:h-[350px] md:h-[400px] lg:h-[500px] w-full object-cover bg-[#1a0133] ${
                     index % 2 === 0
                       ? "rounded-tl-[150px]"
                       : "rounded-br-[150px]"
                   }`}
-                  autoPlay
-                  muted
-                  loop
-                ></video>
+                />
               )}
             </div>
           </div>

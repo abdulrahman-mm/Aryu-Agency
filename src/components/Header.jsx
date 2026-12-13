@@ -1,124 +1,139 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import aryu_logo from "../assets/aryulogo.svg";
-import { useNavigate } from "react-router-dom";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { gsap } from "gsap";
 
+const NAV_ITEMS = [
+  { label: "Home", to: "/" },
+  { label: "Services", to: "/services" },
+  { label: "About Us", to: "/aboutus" },
+  { label: "Contact Us", to: "/contactus" },
+];
+
 const Header = () => {
-  const navigate = useNavigate();
+  const location = useLocation();
   const headerRef = useRef(null);
-  const navLinksRef = useRef([]);
   const mobileMenuRef = useRef(null);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
-    // GSAP animation for the header
-    gsap.fromTo(
-      headerRef.current,
-      { y: -50, opacity: 0 },
-      { y: 0, opacity: 1, duration: 1, ease: "power3.out" }
-    );
+    const prefersReducedMotion = window.matchMedia?.(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReducedMotion || !headerRef.current) return;
 
-    // GSAP animation for navigation links
-    gsap.fromTo(
-      navLinksRef.current,
-      { opacity: 0, y: 20 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.5,
-        stagger: 0.2,
-        ease: "power3.out",
-      }
-    );
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        headerRef.current,
+        { y: -30, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.6, ease: "power3.out" }
+      );
+    });
+
+    return () => ctx.revert();
   }, []);
 
   useEffect(() => {
-    if (isMenuOpen) {
+    if (isMenuOpen && mobileMenuRef.current) {
       gsap.fromTo(
         mobileMenuRef.current,
-        { opacity: 0, y: 50 },
-        { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }
+        { opacity: 0, y: -12 },
+        { opacity: 1, y: 0, duration: 0.3, ease: "power3.out" }
       );
     }
   }, [isMenuOpen]);
 
-  const handleLogoClick = () => {
-    navigate("/");
-    window.scrollTo({
-      top: 0,
-      behavior: "instant",
-    });
-  };
-
-  const handleServicesClick = () => {
-    navigate("/", { state: { scrollTo: "service" } });
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "instant" });
   };
 
   return (
     <header
       ref={headerRef}
-      className="bg-[url('././assets/header_background.png')] bg-cover bg-center px-6 lg:px-20 py-3 shadow-md"
+      className="bg-[url('././assets/header_background.png')] bg-[#2a014f] bg-cover bg-center px-6 lg:px-20 py-3 shadow-md"
     >
       <div className="flex justify-between items-center">
         {/* Logo */}
-        <img
-          src={aryu_logo}
-          alt="Aryu Logo"
-          className="cursor-pointer h-10 lg:h-12 transition-transform duration-300 transform hover:scale-105"
-          onClick={handleLogoClick}
-        />
-
-        {/* Navigation Links */}
-        <nav className="relative max-md:hidden flex gap-8 lg:gap-12 border text-white px-5 py-3 bg-white/10 border-white/10 rounded-full overflow-hidden transition-transform duration-500 shadow-lg">
-          <span className="absolute inset-0  -left-full w-20 h-full bg-gradient-to-r from-transparent via-white to-transparent opacity-60 animate-shine"></span>
-
-          {["Home", "Contact Us"].map((text, index) => (
-            <Link
-              key={index}
-              to={
-                text.includes("Home") || text.includes("Services")
-                  ? "/"
-                  : `/${text.toLowerCase().replace(" ", "")}`
-              }
-              className="hover:text-gray-300 transition duration-300"
-              ref={(el) => (navLinksRef.current[index] = el)}
-              onClick={text === "Services" ? handleServicesClick : null}
-            >
-              {/* {text} */}
-              <button className="group relative z-10 w-fit cursor-pointer overflow-hidden">
-            <span className="relative inline-flex overflow-hidden ">
-              <div className="translate-y-0 skew-y-0 transition duration-500 group-hover:translate-y-[-160%] group-hover:skew-y-12">
-                            {text}
-              </div>
-              <div className="absolute translate-y-[164%] skew-y-12 transition duration-500 group-hover:translate-y-0 group-hover:skew-y-0">
-              {text}
-
-              </div>
-            </span>
-          </button>
-            </Link>
-          ))}
-        </nav>
-
-        {/* Get Started Button */}
-        <Link to="/contactus" className="max-md:hidden">
-          <button className="group relative z-10 w-fit cursor-pointer overflow-hidden rounded-full bg-white px-5 py-2 text-black">
-            <span className="relative inline-flex overflow-hidden ">
-              <div className="translate-y-0 skew-y-0 transition duration-500 group-hover:translate-y-[-160%] group-hover:skew-y-12">
-                Get Started
-              </div>
-              <div className="absolute translate-y-[164%] skew-y-12 transition duration-500 group-hover:translate-y-0 group-hover:skew-y-0">
-                Get Started
-              </div>
-            </span>
-          </button>
+        <Link
+          to="/"
+          onClick={scrollToTop}
+          aria-label="Aryu Agency Home"
+          className="inline-flex items-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
+        >
+          <img
+            src={aryu_logo}
+            alt="Aryu Agency"
+            width="120"
+            height="48"
+            className="h-10 lg:h-12 w-auto transition-transform duration-300 hover:scale-105"
+          />
         </Link>
 
-        {/* Mobile Menu Icon */}
+        {/* Desktop Navigation Links */}
+        <nav
+          aria-label="Main navigation"
+          className="relative max-md:hidden flex gap-8 lg:gap-10 border text-white px-6 py-3 bg-white/10 backdrop-blur-md border-white/15 rounded-full overflow-hidden shadow-lg"
+        >
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -left-full w-20 h-full bg-gradient-to-r from-transparent via-white to-transparent opacity-50 animate-shine"
+          />
+
+          {NAV_ITEMS.map((item) => {
+            const isActive = location.pathname === item.to;
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                onClick={scrollToTop}
+                aria-current={isActive ? "page" : undefined}
+                className={`group relative z-10 inline-flex overflow-hidden font-medium transition-colors duration-300 rounded-md px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300 ${
+                  isActive ? "text-violet-200 underline underline-offset-4" : "text-white hover:text-violet-200"
+                }`}
+              >
+                <span className="relative inline-flex overflow-hidden">
+                  <span className="inline-block translate-y-0 skew-y-0 transition duration-500 group-hover:translate-y-[-160%] group-hover:skew-y-12">
+                    {item.label}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="inline-block absolute translate-y-[164%] skew-y-12 transition duration-500 group-hover:translate-y-0 group-hover:skew-y-0"
+                  >
+                    {item.label}
+                  </span>
+                </span>
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Get Started CTA */}
+        <Link
+          to="/contactus"
+          onClick={scrollToTop}
+          className="max-md:hidden group relative z-10 inline-flex w-fit overflow-hidden rounded-full bg-white px-5 py-2.5 text-black font-semibold shadow-sm hover:bg-violet-50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
+        >
+          <span className="relative inline-flex overflow-hidden">
+            <span className="inline-block translate-y-0 skew-y-0 transition duration-500 group-hover:translate-y-[-160%] group-hover:skew-y-12">
+              Get Started
+            </span>
+            <span
+              aria-hidden="true"
+              className="inline-block absolute translate-y-[164%] skew-y-12 transition duration-500 group-hover:translate-y-0 group-hover:skew-y-0"
+            >
+              Get Started
+            </span>
+          </span>
+        </Link>
+
+        {/* Mobile Menu Button */}
         <button
-          className="md:hidden text-white"
-          onClick={() => setIsMenuOpen(!isMenuOpen)}
+          type="button"
+          className="md:hidden text-white p-2 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-300"
+          onClick={() => setIsMenuOpen((prev) => !prev)}
+          aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={isMenuOpen}
+          aria-controls="mobile-nav-menu"
         >
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -127,11 +142,16 @@ const Header = () => {
             viewBox="0 0 24 24"
             stroke="currentColor"
             strokeWidth={2}
+            aria-hidden="true"
           >
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
-              d="M4 6h16M4 12h16m-7 6h7"
+              d={
+                isMenuOpen
+                  ? "M6 18L18 6M6 6l12 12"
+                  : "M4 6h16M4 12h16m-7 6h7"
+              }
             />
           </svg>
         </button>
@@ -139,29 +159,36 @@ const Header = () => {
 
       {/* Mobile Menu */}
       {isMenuOpen && (
-        <div
+        <nav
+          id="mobile-nav-menu"
           ref={mobileMenuRef}
-          className="md:hidden mt-4 bg-white text-black rounded-lg shadow-lg p-4 space-y-4"
+          aria-label="Mobile navigation"
+          className="md:hidden mt-4 bg-white text-gray-900 rounded-2xl shadow-xl p-5 space-y-3"
         >
-          {["Home", "Contact Us", "Get Started"].map((text, index) => (
+          {NAV_ITEMS.map((item) => (
             <Link
-              key={index}
-              to={
-                text.includes("Home" || "Services")
-                  ? "/"
-                  : `/${text.toLowerCase().replace(" ", "")}`
-              }
-              className="block hover:text-gray-700 transition duration-300"
-              ref={(el) => (navLinksRef.current[index] = el)}
+              key={item.to}
+              to={item.to}
+              className="block py-1.5 font-medium hover:text-violet-800 transition-colors"
               onClick={() => {
                 setIsMenuOpen(false);
-                if (text === "Services") handleServicesClick();
+                scrollToTop();
               }}
             >
-              {text}
+              {item.label}
             </Link>
           ))}
-        </div>
+          <Link
+            to="/contactus"
+            className="block text-center bg-violet-800 text-white font-semibold py-2.5 rounded-full hover:bg-violet-900 transition-colors"
+            onClick={() => {
+              setIsMenuOpen(false);
+              scrollToTop();
+            }}
+          >
+            Get Started
+          </Link>
+        </nav>
       )}
     </header>
   );
