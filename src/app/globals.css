@@ -1,0 +1,240 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #d1e5ff;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#632bff, #ff26e6);
+}
+
+.story-img-content img {
+  filter: url(#flt_tag);
+}
+
+.story-img-mask {
+  @apply absolute left-0 top-0 size-full overflow-hidden md:left-[20%] md:top-[-10%] md:size-4/5;
+  clip-path: polygon(4% 0, 83% 21%, 100% 73%, 0% 100%);
+}
+
+.story-img-content {
+  @apply absolute w-full md:h-dvh h-[50dvh] opacity-100 left-10 top-16 md:left-0 md:top-10 lg:left-[-300px] lg:top-[-100px];
+  transform: translate3d(0, 0, 0) rotateX(0) rotateY(0) rotateZ(0) scale(1);
+}
+
+@keyframes fade-in-out {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  10%,
+  90% {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-out {
+  animation: fade-in-out 3s ease-in-out;
+}
+
+/* ============================================================
+   Premium polish + performance (added 2026-12-14)
+   Same violet theme (#2a014f / #632bff / #ff26e6), refined.
+   ============================================================ */
+
+:root {
+  --aryu-deep: #2a014f;
+  --aryu-violet: #632bff;
+  --aryu-fuchsia: #ff26e6;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  text-rendering: optimizeLegibility;
+}
+
+img,
+video {
+  max-width: 100%;
+}
+
+/* Gradient text accent */
+.text-gradient-aryu {
+  background: linear-gradient(92deg, #632bff, #a855f7 52%, #ff26e6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Marquee (logo strip / services strip). Content is duplicated in JSX,
+   so translating -50% loops seamlessly. Pauses on hover. */
+@keyframes aryu-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: aryu-marquee 32s linear infinite;
+  will-change: transform;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+.animate-marquee-slow {
+  animation: aryu-marquee 46s linear infinite;
+  will-change: transform;
+}
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
+/* Shine sweep used on nav pill / CTA buttons */
+@keyframes aryu-shine {
+  0% { left: -100%; }
+  60%, 100% { left: 160%; }
+}
+.animate-shine {
+  animation: aryu-shine 3.6s ease-in-out infinite;
+}
+
+/* Mobile menu entrance (replaces GSAP in headers) */
+@keyframes aryu-menu-in {
+  from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.header-menu-in {
+  animation: aryu-menu-in 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: top center;
+}
+
+/* CSS glowing orb — replaces decorative glowingball.mp4 instances */
+.glow-orb-core {
+  position: absolute;
+  inset: 18%;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.95), rgba(255, 38, 230, 0.55) 34%, rgba(99, 43, 255, 0.85) 62%, rgba(42, 1, 79, 0) 78%);
+  filter: blur(2px);
+  animation: aryu-orb-pulse 3.4s ease-in-out infinite;
+}
+.glow-orb-ring {
+  position: absolute;
+  inset: 8%;
+  border-radius: 9999px;
+  border: 1px solid rgba(168, 85, 247, 0.45);
+  box-shadow: 0 0 34px rgba(168, 85, 247, 0.45), inset 0 0 24px rgba(255, 38, 230, 0.25);
+  animation: aryu-orb-spin 9s linear infinite;
+}
+@keyframes aryu-orb-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.92; }
+  50% { transform: scale(1.1); opacity: 1; }
+}
+@keyframes aryu-orb-spin {
+  from { transform: rotate(0deg) scale(1); }
+  50% { transform: rotate(180deg) scale(1.05); }
+  to { transform: rotate(360deg) scale(1); }
+}
+
+/* Scroll reveal with zero JavaScript (scroll-driven animations).
+   Browsers without support simply show the content — never hidden. */
+@supports (animation-timeline: view()) {
+  .reveal-up {
+    animation: aryu-reveal linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 55%;
+  }
+  @keyframes aryu-reveal {
+    from { opacity: 0; transform: translateY(34px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+/* Premium card sheen on hover */
+.premium-card {
+  position: relative;
+  overflow: hidden;
+}
+.premium-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.14) 48%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.premium-card:hover::after {
+  transform: translateX(120%);
+}
+
+/* FAQ <details> polish (native, zero JS) */
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+}
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.faq-item .faq-chevron {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-item[open ] .faq-chevron {
+  transform: rotate(45deg);
+}
+.faq-item[open ] {
+  border-color: rgba(124, 58, 237, 0.55);
+  box-shadow: 0 22px 50px -28px rgba(42, 1, 79, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-marquee,
+  .animate-marquee-slow,
+  .animate-shine,
+  .glow-orb-core,
+  .glow-orb-ring,
+  .header-menu-in {
+    animation: none !important;
+  }
+}
+
+/* Footer heart pulse (was GSAP, now pure CSS) */
+@keyframes aryu-heart {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
+.animate-heart {
+  animation: aryu-heart 1.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-heart { animation: none !important; }
+}
